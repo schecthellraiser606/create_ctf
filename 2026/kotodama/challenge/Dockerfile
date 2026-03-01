@@ -7,4 +7,5 @@ COPY flag.txt /srv/app/flag.txt
 
 RUN chmod +x /srv/app/run
 
+ENV JAIL_TIME=60
 ENV JAIL_PORT=1337
